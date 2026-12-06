@@ -1,0 +1,19 @@
+# Render infrastructure-as-code for the Muse Phone Bridge relay.
+# Deploy with: render.com dashboard -> New -> Blueprint -> connect the repo.
+# (Render Blueprints are created from the dashboard / API, not from `render.yaml`
+#  alone — see relay/DEPLOY.md for the exact steps.)
+# The relay URL will be: https://<name>.onrender.com  (wss:// for WebSocket).
+services:
+  - type: web
+    name: muse-phone-bridge
+    runtime: node
+    rootDir: phone-bridge/relay
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    plan: free
+    envVars:
+      # Set the real value in the Render dashboard (Environment -> Add
+      # Environment Variable). It MUST match the token in cli/config.json
+      # and app/bridge-config.json. Never commit the real token here.
+      - key: BRIDGE_TOKEN
+        sync: false
